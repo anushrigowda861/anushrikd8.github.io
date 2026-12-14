@@ -216,14 +216,204 @@ a:focus-visible {
     }
 }
 
-/* Profile photo */
-.profile-photo {
-    display: block;
-    width: 180px;
-    height: 180px;
-    margin-bottom: 28px;
-    border: 4px solid #08786d;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center;
+/* Dark blue portfolio theme */
+:root {
+    color-scheme: dark;
+    --navy: #f4f7ff;
+    --teal: #6af0dc;
+    --background: #08152c;
+    --text: #c8d7ee;
+    --border: #304b76;
+    --card: #122645;
+    --blue: #86b7ff;
+    --violet: #c4a9ff;
 }
+
+body {
+    background: radial-gradient(ellipse at 84% 8%, #192f69 0%, transparent 42rem), var(--background);
+    font-size: clamp(17px, 1.5vw, 20px);
+}
+
+header {
+    background: #0a1932;
+    padding-block: 16px;
+}
+
+header > a { color: var(--teal); }
+
+nav a {
+    font-size: 0.875rem;
+    color: var(--text);
+}
+
+h2 { font-size: clamp(34px, 4.4vw, 54px); }
+h3 { font-size: clamp(21px, 2.1vw, 26px); }
+
+article {
+    background: var(--card);
+    border-color: var(--border);
+}
+
+a:focus-visible { outline-color: var(--teal); }
+
+#home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.68fr);
+    grid-template-areas: "copy portrait";
+    gap: clamp(30px, 7vw, 100px);
+    align-items: center;
+    padding-block: clamp(64px, 10vw, 144px);
+}
+
+.hero-copy { grid-area: copy; }
+
+.hero-copy h1 {
+    margin: 24px 0 16px;
+    font-size: clamp(48px, 6.9vw, 88px);
+    letter-spacing: -0.055em;
+}
+
+.hero-copy h1 span { color: var(--blue); }
+
+.hero-copy h2 {
+    margin: 0 0 14px;
+    font-size: clamp(24px, 3vw, 38px);
+}
+
+.hero-skills {
+    margin: 0;
+    color: var(--teal);
+    font-weight: 700;
+}
+
+.hero-copy details {
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid #417e84;
+    border-radius: 14px;
+    background: #123748;
+    color: #a0ffea;
+}
+
+.hero-copy summary {
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hero-copy details ul {
+    margin: 0;
+    padding: 0 16px 10px 36px;
+}
+
+.hero-copy details li {
+    margin: 0;
+    color: var(--text);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 19px;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.hero-actions a:first-child {
+    background: var(--blue);
+    color: #08152c;
+}
+
+.hero-actions a:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #08152c;
+}
+
+.portrait {
+    grid-area: portrait;
+    justify-self: center;
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 375px);
+    aspect-ratio: 1;
+    margin: 0;
+    overflow: hidden;
+    border: 4px solid #88c7ff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 9px #28528c, 0 0 55px #6e68f16b;
+    background: #163353;
+}
+
+/* Frame the circle already present in the supplied photo. */
+.portrait img {
+    position: absolute;
+    top: -4%;
+    left: -3.4%;
+    display: block;
+    width: 125.6%;
+    max-width: none;
+    height: auto;
+}
+
+.section-title::after,
+#about > h2::after {
+    background: linear-gradient(90deg, var(--teal), var(--blue), var(--violet));
+}
+
+.dark-panel {
+    background: #101f3d;
+    border: 1px solid var(--border);
+}
+
+.dark-panel article {
+    background: #14294a;
+    border-color: var(--border);
+}
+
+.skills-grid h3,
+.project-grid h4 {
+    font-size: clamp(21px, 2vw, 25px);
+}
+
+.project-grid > article:hover { border-color: var(--violet); }
+.impact-grid h3 { color: #b3caff; }
+
+.resume-panel {
+    background: linear-gradient(125deg, #173970, #3b2b73);
+    border: 1px solid #566aab;
+}
+
+#contact .social-links a {
+    background: #213f6e;
+    color: #e5efff;
+}
+
+@media (max-width: 760px) {
+    html { scroll-padding-top: 124px; }
+
+    #home {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "portrait" "copy";
+        gap: 42px;
+        padding-top: 52px;
+    }
+
+    .portrait { width: min(76%, 300px); }
+}
+
+@media (max-width: 370px) {
+    .hero-copy h1 { font-size: 42px; }
+    nav { gap: 10px; }
+}
+

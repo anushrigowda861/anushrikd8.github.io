@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Anushri K D | Cloud & DevOps Engineer</title>
-    <link rel="stylesheet" href="./style.css">
     <style>
         #about > h2 {
             margin-bottom: 0;
@@ -294,6 +293,7 @@
             margin-bottom: 0;
         }
     </style>
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
@@ -314,38 +314,40 @@
     <main>
 
         <!-- Introduction -->
-        <section id="home">
-            <img
-               src="./profile.jpg"
-               alt="Anushri K D"
-               class="profile-photo"
-            >
+        <section id="home" aria-labelledby="home-heading">
+            <figure class="portrait">
+                <img src="./profile.webp" alt="Anushri K D" width="535" height="493" fetchpriority="high">
+            </figure>
 
-            <details>
-                <summary>Open to Opportunities</summary>
-                <ul>
-                    <li>Cloud Engineer</li>
-                    <li>DevOps Engineer</li>
-                    <li>DevSecOps Engineer</li>
-                    <li>Platform Engineer</li>
-                    <li>Software Engineer</li>
-                </ul>
-            </details>
+            <div class="hero-copy">
+                <details>
+                    <summary>Open to Opportunities</summary>
+                    <ul>
+                        <li>Cloud Engineer</li>
+                        <li>DevOps Engineer</li>
+                        <li>DevSecOps Engineer</li>
+                        <li>Platform Engineer</li>
+                        <li>Software Engineer</li>
+                    </ul>
+                </details>
 
-            <h1>Hi, I'm Anushri K D</h1>
+                <h1 id="home-heading">Hi, I'm <span>Anushri K D</span></h1>
 
-            <h2>DevOps &amp; Cloud Infrastructure Engineer</h2>
-            <p>AWS • Kubernetes • CI/CD • Terraform</p>
+                <h2>DevOps &amp; Cloud Infrastructure Engineer</h2>
+                <p class="hero-skills">AWS · Kubernetes · CI/CD · Terraform</p>
 
-            <p>
-                I have four years of experience supporting AWS infrastructure, automating
-                deployments, and operating Kubernetes workloads. I work with development
-                and operations teams to troubleshoot production issues and make releases
-                faster and more reliable.
-            </p>
+                <p>
+                    I have four years of experience supporting AWS infrastructure, automating
+                    deployments, and operating Kubernetes workloads. I work with development
+                    and operations teams to troubleshoot production issues and make releases
+                    faster and more reliable.
+                </p>
 
-            <a href="#projects">Explore My Work</a>
-            <a href="#contact">Contact Me</a>
+                <div class="hero-actions">
+                    <a href="#projects">Explore My Work</a>
+                    <a href="#contact">Contact Me</a>
+                </div>
+            </div>
         </section>
 
         <!-- About -->
