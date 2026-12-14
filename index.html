@@ -6,6 +6,294 @@
 
     <title>Anushri K D | Cloud & DevOps Engineer</title>
     <link rel="stylesheet" href="./style.css">
+    <style>
+        #about > h2 {
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        #about > h2::after {
+            display: block;
+            width: 56px;
+            height: 4px;
+            margin: 16px auto 0;
+            border-radius: 4px;
+            background: var(--teal);
+            content: "";
+        }
+
+        .about-intro {
+            max-width: 68ch;
+            margin: 24px auto 36px;
+            font-size: 1.125rem;
+            text-align: center;
+        }
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+            gap: 18px;
+        }
+
+        .about-cards > article {
+            border-top: 3px solid var(--teal);
+            border-radius: 12px;
+        }
+
+        .about-cards p {
+            margin-bottom: 0;
+        }
+        .experience-meta {
+            margin-top: -8px;
+        }
+
+        .experience-card h4 {
+            margin: 24px 0 8px;
+            font-size: 1.125rem;
+        }
+
+        .achievement-list {
+            padding-inline-start: 1.35rem;
+        }
+
+        .achievement-list > li::marker {
+            color: var(--teal);
+        }
+
+        .section-title {
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        .section-title::after {
+            display: block;
+            width: 60px;
+            height: 4px;
+            margin: 16px auto 0;
+            border-radius: 4px;
+            background: #6961cd;
+            content: "";
+        }
+
+        .section-intro {
+            max-width: 65ch;
+            margin: 20px auto 32px;
+            text-align: center;
+        }
+
+        .dark-panel {
+            padding: clamp(32px, 6vw, 68px) clamp(16px, 4vw, 44px);
+            border: 0;
+            border-radius: 24px;
+            background: #121a2b;
+            color: #f8faff;
+        }
+
+        .dark-panel p,
+        .dark-panel li {
+            color: #c9d4e4;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .dark-panel article {
+            background: #1b273b;
+            border-color: #344258;
+            border-radius: 18px;
+            padding: clamp(16px, 3vw, 30px);
+        }
+
+        .skills-grid article {
+            --skill-accent: #aea8ff;
+            --skill-icon-bg: #333260;
+        }
+
+        .skills-grid article:nth-child(3n + 2) {
+            --skill-accent: #79e1d2;
+            --skill-icon-bg: #183d45;
+        }
+
+        .skills-grid article:nth-child(3n + 3) {
+            --skill-accent: #ffc88b;
+            --skill-icon-bg: #4c392e;
+        }
+
+        .detail-icon {
+            display: inline-grid;
+            flex: none;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--skill-icon-bg, #5142cc);
+            color: var(--skill-accent, #ffffff);
+        }
+
+        .skills-grid h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .skill-checklist {
+            margin-bottom: 0;
+            padding-left: 22px;
+        }
+
+        .skill-checklist li::marker {
+            color: var(--skill-accent);
+            content: "✓  ";
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .impact-grid h3 {
+            color: #4b3bb8;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+        }
+
+        .hire-grid article {
+            position: relative;
+            margin-top: 18px;
+            padding-top: 36px;
+        }
+
+        .hire-grid .detail-icon {
+            position: absolute;
+            top: -18px;
+        }
+
+        .hire-grid p {
+            margin: 0;
+        }
+
+        .hire-grid h3 {
+            margin: 18px 0 0;
+            padding-top: 14px;
+            border-top: 1px solid #425069;
+        }
+
+        .resume-panel {
+            margin-top: 36px;
+            padding: clamp(24px, 5vw, 48px);
+            border: 0;
+            border-radius: 20px;
+            background: linear-gradient(125deg, #192349, #352d75);
+            color: white;
+            text-align: center;
+        }
+
+        .resume-panel p {
+            color: #dee6ff;
+        }
+
+        .resume-panel a {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #faf9ff;
+            color: #32246d;
+            font-weight: bold;
+        }
+
+        .contact-card {
+            max-width: 640px;
+            margin-inline: auto;
+            padding: clamp(22px, 5vw, 42px);
+            border-radius: 20px;
+        }
+
+        .contact-card h4 {
+            margin-bottom: 12px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .social-links li {
+            margin: 0;
+        }
+
+        #contact .social-links a {
+            display: inline-flex;
+            padding: 8px 16px;
+            border-radius: 99px;
+            background: #eaf0f6;
+            color: #263953;
+        }
+
+        @media (max-width: 680px) {
+            .detail-grid,
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+
+        .project-grid > article {
+            padding: clamp(24px, 4vw, 44px);
+            border-radius: 22px;
+            box-shadow: 0 8px 26px rgb(16 38 50 / 5%);
+        }
+
+        .project-grid > article:hover {
+            border-color: #6961cd;
+        }
+
+        .project-icon {
+            display: grid;
+            place-items: center;
+            width: 60px;
+            height: 60px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            background: #efeffe;
+            color: #4b3bb8;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .project-grid > article:first-child .project-icon {
+            background: #5142cc;
+            color: white;
+        }
+
+        @media (max-width: 680px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .project-grid h4 {
+            margin: 0;
+            font-size: 1.125rem;
+        }
+
+        .project-grid article p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
 </head>
 
 <body>
@@ -17,8 +305,8 @@
         <nav aria-label="Main navigation">
             <a href="#about">About</a>
             <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
         </nav>
     </header>
@@ -33,20 +321,27 @@
                class="profile-photo"
             >
 
-    
-            <p>🟢 Open to Cloud & DevOps opportunities</p>
+            <details>
+                <summary>Open to Opportunities</summary>
+                <ul>
+                    <li>Cloud Engineer</li>
+                    <li>DevOps Engineer</li>
+                    <li>DevSecOps Engineer</li>
+                    <li>Platform Engineer</li>
+                    <li>Software Engineer</li>
+                </ul>
+            </details>
 
-            <p>Hi, I’m Anushri K D · Cloud & DevOps Engineer</p>
+            <h1>Hi, I'm Anushri K D</h1>
 
-            <h1>
-                Build with purpose.<br>
-                Deploy with <em>confidence.</em>
-            </h1>
+            <h2>DevOps &amp; Cloud Infrastructure Engineer</h2>
+            <p>AWS • Kubernetes • CI/CD • Terraform</p>
 
             <p>
-                I work with AWS, Terraform and Kubernetes to automate
-                infrastructure, improve delivery pipelines and support
-                reliable cloud environments.
+                I have four years of experience supporting AWS infrastructure, automating
+                deployments, and operating Kubernetes workloads. I work with development
+                and operations teams to troubleshoot production issues and make releases
+                faster and more reliable.
             </p>
 
             <a href="#projects">Explore My Work</a>
@@ -54,34 +349,152 @@
         </section>
 
         <!-- About -->
-        <section id="about">
-            <h2>About Me</h2>
+        <section id="about" aria-labelledby="about-heading">
+            <h2 id="about-heading">About Me</h2>
 
-            <p>
-                I’m Anushri, a Cloud & DevOps Engineer based in Toronto.
-                I enjoy solving technical problems, automating repetitive
-                tasks and learning through hands-on projects.
+            <p class="about-intro">
+                At Accenture, I supported cloud infrastructure and software releases for Travelers Insurance.
+                I worked with application teams to automate deployments, standardize AWS infrastructure
+                with Terraform, and resolve production issues involving Kubernetes, permissions, and networking.
             </p>
+
+            <div class="about-cards">
+                <article>
+                    <h3>Cloud Infrastructure</h3>
+                    <p>Helped migrate Terraform workflows for 50+ applications to Terraform Enterprise, using workspaces, role-based access, and approval workflows.</p>
+                </article>
+
+                <article>
+                    <h3>CI/CD &amp; Kubernetes</h3>
+                    <p>Helped migrate 12 applications to Amazon EKS and reduced deployment time from 88 minutes to 25 minutes.</p>
+                </article>
+
+                <article>
+                    <h3>Production Operations</h3>
+                    <p>Troubleshot AWS access, networking, and deployment issues and managed IAM permissions and application secrets.</p>
+                </article>
+            </div>
         </section>
 
-        <!-- Experience -->
-        <section id="experience">
-            <h2>Experience</h2>
+        <!-- Professional experience -->
+        <section id="experience" aria-labelledby="experience-heading">
+            <h2 id="experience-heading">Professional Experience</h2>
 
-            <h3>DevOps Engineer — Accenture</h3>
-            <p>April 2022 – December 2025</p>
+            <article class="experience-card">
+                <h3>DevOps Engineer | Accenture</h3>
+                <p class="experience-meta">Travelers Insurance client project · April 2022 – May 2026</p>
 
-            <ul>
-                <li>Supported AWS cloud infrastructure and operations.</li>
-                <li>Worked with Terraform to manage infrastructure.</li>
-                <li>Supported CI/CD pipelines and Kubernetes deployments.</li>
-            </ul>
+                <h4>Key Achievements</h4>
+                <ul class="achievement-list">
+                    <li>Helped migrate 12 applications from Jenkins-based deployments to Amazon EKS, reducing deployment time from 88 minutes to 25 minutes.</li>
+                    <li>Migrated 30+ applications from SVN to Git and updated their Jenkins pipelines to use the new repositories.</li>
+                    <li>Helped transition Terraform workflows for 50+ applications to Terraform Enterprise, with workspaces, role-based access, and approval workflows.</li>
+                    <li>Supported 100+ Databricks pipelines and configured Unity Catalog access, external locations, and instance profiles.</li>
+                    <li>Automated S3 cleanup and EventBridge scheduler controls with AWS Step Functions.</li>
+                    <li>Built and maintained Jenkins pipelines for application code and infrastructure deployments across development and production environments.</li>
+                    <li>Configured Kubernetes namespaces, Helm deployments, Argo CD applications, and autoscaling for workloads on Amazon EKS.</li>
+                    <li>Added Snyk scanning to CI pipelines and supported application artifact publishing to Nexus.</li>
+                    <li>Troubleshot AWS IAM, S3, and KMS access issues and updated policies and trust relationships to restore application access.</li>
+                    <li>Managed application secrets and access policies in HashiCorp Vault and AWS Secrets Manager across multiple environments.</li>
+                    <li>Coordinated production releases with application teams through change requests, deployment approvals, and release verification.</li>
+                </ul>
+            </article>
         </section>
 
-        <!-- Projects -->
-        <section id="projects">
-            <h2>Projects</h2>
+        <!-- Skills -->
+        <section id="skills" class="dark-panel" aria-labelledby="skills-heading">
+            <h2 id="skills-heading" class="section-title">Skills &amp; Expertise</h2>
+            <p class="section-intro">The tools I use to manage AWS infrastructure, automate delivery, and support production workloads.</p>
 
+            <div class="detail-grid skills-grid">
+                <article>
+                    <h3><span class="detail-icon" aria-hidden="true">☁</span> Cloud &amp; Infrastructure</h3>
+                    <ul class="skill-checklist">
+                        <li>AWS (EC2, S3, VPC and Lambda)</li>
+                        <li>Terraform, Terraform Enterprise and CloudFormation</li>
+                        <li>Microsoft Azure (hands-on practice)</li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3><span class="detail-icon" aria-hidden="true">↻</span> CI/CD &amp; Automation</h3>
+                    <ul class="skill-checklist">
+                        <li>Jenkins, GitHub Actions and Azure DevOps Pipelines</li>
+                        <li>Git, GitHub and Nexus</li>
+                        <li>Python, Bash, PowerShell and Groovy</li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3><span class="detail-icon" aria-hidden="true">◇</span> Containers &amp; GitOps</h3>
+                    <ul class="skill-checklist">
+                        <li>Docker, Kubernetes and Amazon EKS</li>
+                        <li>Helm, Argo CD and Kubernetes autoscaling</li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3><span class="detail-icon" aria-hidden="true">✓</span> Cloud Security</h3>
+                    <ul class="skill-checklist">
+                        <li>AWS IAM, KMS and Secrets Manager</li>
+                        <li>HashiCorp Vault and Snyk</li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3><span class="detail-icon" aria-hidden="true">≋</span> Monitoring &amp; Troubleshooting</h3>
+                    <ul class="skill-checklist">
+                        <li>Amazon CloudWatch and AWS CloudTrail</li>
+                        <li>Prometheus, Grafana and Linux troubleshooting</li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3><span class="detail-icon" aria-hidden="true">▤</span> Data &amp; Workflow Platforms</h3>
+                    <ul class="skill-checklist">
+                        <li>Databricks Unity Catalog and Snowflake</li>
+                        <li>AWS Step Functions, EventBridge and DynamoDB</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Projects & Implementations -->
+        <section id="projects" aria-labelledby="projects-heading">
+            <h2 id="projects-heading">Projects &amp; Implementations</h2>
+
+            <h3>Accenture · Travelers Insurance</h3>
+            <div class="project-grid">
+                <article>
+                    <span class="project-icon" aria-hidden="true">≡</span>
+                    <h4>Application Migration to Amazon EKS</h4>
+                    <p>Helped move 12 applications to Amazon EKS. I configured Kubernetes namespaces, Helm deployments, and Argo CD applications, and supported rollout verification. Deployment time dropped from 88 minutes to 25 minutes.</p>
+                    <p><strong>Tools</strong> · Amazon EKS, Kubernetes, Helm, Argo CD, Jenkins</p>
+                </article>
+
+                <article>
+                    <span class="project-icon" aria-hidden="true">◇</span>
+                    <h4>Terraform Enterprise Migration</h4>
+                    <p>Helped transition Terraform workflows for 50+ applications to Terraform Enterprise. I supported workspace setup, access controls, and approval workflows for infrastructure changes.</p>
+                    <p><strong>Tools</strong> · Terraform, Terraform Enterprise, GitHub, Jenkins</p>
+                </article>
+
+                <article>
+                    <span class="project-icon" aria-hidden="true">▤</span>
+                    <h4>Databricks Platform Operations</h4>
+                    <p>Supported 100+ Databricks pipelines. I configured Unity Catalog permissions, external locations, and AWS instance profiles so application teams could access the data their workloads needed.</p>
+                    <p><strong>Tools</strong> · Databricks, Unity Catalog, Amazon S3, AWS IAM</p>
+                </article>
+
+                <article>
+                    <span class="project-icon" aria-hidden="true">↻</span>
+                    <h4>AWS Workflow Automation</h4>
+                    <p>Automated S3 cleanup and EventBridge scheduler controls using Step Functions. I also supported production catch-up runs when scheduled workloads needed to be restored.</p>
+                    <p><strong>Tools</strong> · AWS Step Functions, Amazon EventBridge, Amazon S3</p>
+                </article>
+            </div>
+
+            <h3>Personal Project</h3>
             <article>
                 <h3>Coffee Order Application</h3>
 
@@ -97,32 +510,91 @@
             </article>
         </section>
 
-        <!-- Skills -->
-        <section id="skills">
-            <h2>Technical Skills</h2>
+        <!-- Impact -->
+        <section id="impact" aria-labelledby="impact-heading">
+            <h2 id="impact-heading" class="section-title">Key Achievements &amp; Impact</h2>
+            <p class="section-intro">Selected results from application modernization and production operations.</p>
+            <div class="impact-grid">
+                <article>
+                    <h3>88 to 25 minutes</h3>
+                    <p>Reduced deployment time while moving 12 applications to Amazon EKS.</p>
+                </article>
+                <article>
+                    <h3>30+ applications</h3>
+                    <p>Moved application code from SVN to Git and updated the associated Jenkins pipelines.</p>
+                </article>
+                <article>
+                    <h3>35+ workflow runs</h3>
+                    <p>Supported production AWS Step Functions runs during a coordinated release.</p>
+                </article>
+            </div>
+        </section>
 
-            <ul>
-                <li><strong>Cloud:</strong> AWS</li>
-                <li><strong>Infrastructure as Code:</strong> Terraform</li>
-                <li><strong>Containers:</strong> Docker and Kubernetes</li>
-                <li><strong>CI/CD:</strong> Jenkins and GitHub Actions</li>
-                <li><strong>Version Control:</strong> Git and GitHub</li>
-            </ul>
+        <!-- Education -->
+        <section id="education" aria-labelledby="education-heading">
+            <h2 id="education-heading" class="section-title">Education</h2>
+            <p class="section-intro">My studies in computer applications gave me a foundation in programming, databases, and software systems.</p>
+            <div class="detail-grid">
+                <article>
+                    <h3>Master of Computer Applications</h3>
+                    <p>AIMS Institute, Bengaluru</p>
+                    <p>December 2021 · CGPA 9.0</p>
+                </article>
+                <article>
+                    <h3>Bachelor of Computer Applications</h3>
+                    <p>MMK &amp; SDM College, University of Mysore</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Why hire me -->
+        <section id="why-hire-me" class="dark-panel" aria-labelledby="hire-heading">
+            <h2 id="hire-heading" class="section-title">Why Hire Me</h2>
+            <p class="section-intro">I can help your team automate releases, troubleshoot production issues, and improve how cloud infrastructure is managed.</p>
+            <div class="detail-grid hire-grid">
+                <article>
+                    <span class="detail-icon" aria-hidden="true">◇</span>
+                    <p>I use Terraform workspaces and approval workflows to make infrastructure changes repeatable and easier to review.</p>
+                    <h3>Infrastructure Automation</h3>
+                </article>
+                <article>
+                    <span class="detail-icon" aria-hidden="true">↻</span>
+                    <p>I’ve supported container migrations and deployment pipelines using Jenkins, Helm, and Argo CD.</p>
+                    <h3>Reliable Software Delivery</h3>
+                </article>
+                <article>
+                    <span class="detail-icon" aria-hidden="true">✓</span>
+                    <p>I investigate issues across permissions, networking, and Kubernetes and manage application access through IAM and Vault.</p>
+                    <h3>Production Troubleshooting</h3>
+                </article>
+                <article>
+                    <span class="detail-icon" aria-hidden="true">+</span>
+                    <p>I work with application teams to plan production changes, coordinate approvals, and verify releases.</p>
+                    <h3>Cross-Team Collaboration</h3>
+                </article>
+            </div>
+        </section>
+
+        <!-- Resume -->
+        <section id="resume" class="resume-panel" aria-labelledby="resume-heading">
+            <h2 id="resume-heading">Prefer a standard document?</h2>
+            <p>Get a copy of my DevOps resume to review offline or share with your team.</p>
+            <a href="./Anushri-K-D-DevOps-Resume.pdf" download="Anushri-K-D-DevOps-Resume.pdf">Download my resume (PDF)</a>
         </section>
 
         <!-- Contact -->
-        <section id="contact">
-            <h2>Contact Me</h2>
+        <section id="contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading" class="section-title">Get In Touch</h2>
+            <p class="section-intro">I’d love to hear about opportunities in DevOps, cloud infrastructure, and platform engineering.</p>
 
-            <p>
-                Let’s connect to discuss Cloud & DevOps opportunities.
-            </p>
-
-            <a href="">
-                Visit My GitHub
-            </a>
-
-            <!-- Add your email and LinkedIn links here later. -->
+            <article class="contact-card">
+                <h3>Contact Information</h3>
+                <h4>Connect with me</h4>
+                <ul class="social-links">
+                    <li><a href="https://www.linkedin.com/in/anushri-k-d-b4bb0b313/">LinkedIn</a></li>
+                    <li><a href="https://github.com/anushrigowda861">GitHub</a></li>
+                </ul>
+            </article>
         </section>
 
     </main>
