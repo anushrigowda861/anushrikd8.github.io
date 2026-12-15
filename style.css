@@ -221,21 +221,27 @@ a:focus-visible {
     color-scheme: dark;
     --navy: #f4f7ff;
     --teal: #6af0dc;
-    --background: #08152c;
+    --background: #0f172b;
     --text: #c8d7ee;
     --border: #304b76;
-    --card: #122645;
-    --blue: #86b7ff;
+    --card: #16223a;
+    --blue: #a5b3ff;
     --violet: #c4a9ff;
 }
 
 body {
-    background: radial-gradient(ellipse at 84% 8%, #192f69 0%, transparent 42rem), var(--background);
+    background:
+        radial-gradient(ellipse 510px 420px at calc(100% + 28px) 82px,
+            #232562 0%, rgb(35 37 98 / 86%) 24%, transparent 100%),
+        radial-gradient(ellipse 420px 285px at -36px 375px,
+            #142746 0%, rgb(20 39 70 / 70%) 25%, transparent 100%),
+        var(--background);
+    background-repeat: no-repeat;
     font-size: clamp(17px, 1.5vw, 20px);
 }
 
 header {
-    background: #0a1932;
+    background: rgb(15 23 43 / 94%);
     padding-block: 16px;
 }
 
@@ -289,17 +295,23 @@ a:focus-visible { outline-color: var(--teal); }
 .hero-copy details {
     width: fit-content;
     max-width: 100%;
-    border: 1px solid #417e84;
-    border-radius: 14px;
-    background: #123748;
-    color: #a0ffea;
+    border: 1px solid #3c4777;
+    border-radius: 25px;
+    background: #192240;
+    color: #a5b3ff;
 }
 
 .hero-copy summary {
-    padding: 8px 14px;
+    padding: 8px 22px;
+    font-size: clamp(16px, 1.4vw, 22px);
     font-weight: 700;
+    list-style: none;
     cursor: pointer;
 }
+
+.hero-copy summary::-webkit-details-marker { display: none; }
+
+.hero-copy summary:hover { color: #d4dbff; }
 
 .hero-copy details ul {
     margin: 0;
@@ -342,16 +354,16 @@ a:focus-visible { outline-color: var(--teal); }
 
 .portrait {
     grid-area: portrait;
-    justify-self: center;
+    justify-self: end;
     position: relative;
     isolation: isolate;
     width: min(100%, 375px);
     aspect-ratio: 1;
     margin: 0;
     overflow: hidden;
-    border: 4px solid #88c7ff;
+    border: 3px solid #7888e1;
     border-radius: 50%;
-    box-shadow: 0 0 0 9px #28528c, 0 0 55px #6e68f16b;
+    box-shadow: 0 0 0 7px rgb(96 106 204 / 24%), 0 0 54px rgb(100 91 223 / 40%);
     background: #163353;
 }
 
@@ -409,7 +421,10 @@ a:focus-visible { outline-color: var(--teal); }
         padding-top: 52px;
     }
 
-    .portrait { width: min(76%, 300px); }
+    .portrait {
+        justify-self: center;
+        width: min(76%, 300px);
+    }
 }
 
 @media (max-width: 370px) {
